@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akses Folder Drive - Izin Diperlukan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+        .icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        input[type="password"]:focus {
+            border-color: #4285f4;
+            outline: none;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background-color: #4285f4;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #3367d6;
+        }
+        .btn-wa {
+            background-color: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-wa:hover {
+            background-color: #128C7E;
+        }
+        .hidden {
+            display: none;
+        }
+        .error-msg {
+            color: #d93025;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+        .drive-frame {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .success-box {
+            background-color: #e6f4ea;
+            color: #137333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="lockScreen">
+        <div class="icon">🔒</div>
+        <h1>Akses Terbatas</h1>
+        <p>Folder Google Drive ini bersifat pribadi. Anda memerlukan izin khusus untuk mengaksesnya.</p>
+        
+        <a href="https://wa.me/6285866475046?text=Halo,%20saya%20ingin%20meminta%20izin%20akses%20ke%20folder%20Google%20Drive." target="_blank" class="btn btn-wa">
+            💬 Minta Izin via WhatsApp
+        </a>
+        
+        <p style="margin-top: 20px; font-size: 14px;">Sudah punya izin? Masukkan kode akses di bawah:</p>
+        
+        <div class="input-group">
+            <input type="password" id="passwordInput" placeholder="Masukkan Kode Akses">
+            <p class="error-msg" id="errorMsg">Kode akses salah! Silakan coba lagi atau minta izin.</p>
+        </div>
+        
+        <button class="btn btn-primary" onclick="checkPassword()">Buka Akses</button>
+    </div>
+
+    <div class="container hidden" id="accessScreen">
+        <div class="success-box">
+            ✅ Akses Diberikan!
+        </div>
+        <h1>Folder Google Drive</h1>
+        <p>Silakan klik tombol di bawah untuk membuka folder. Pastikan Anda sudah login dengan akun Google yang telah diizinkan.</p>
+        
+        <a href="https://drive.google.com/drive/folders/1GxJpua-StLmiU69uP-roieUy0l0U8rkh?usp=drive_link" target="_blank" class="btn btn-primary">
+            📁 Buka Folder Google Drive
+        </a>
+
+        <p style="margin-top: 15px; font-size: 12px; color: #888;">
+            Jika muncul pesan "Memerlukan Izin", klik tombol "Minta Akses" di halaman Google Drive tersebut.
+        </p>
+    </div>
+
+    <script>
+        // ==========================================
+        // KONFIGURASI (UBAH DI SINI)
+        // ==========================================
+        const KODE_AKSES_RAHASIA = "tanyaRPK"; // Ganti dengan password yang Anda inginkan
+        // ==========================================
+
+        function checkPassword() {
+            const input = document.getElementById("passwordInput").value;
+            const errorMsg = document.getElementById("errorMsg");
+            
+            if (input === KODE_AKSES_RAHASIA) {
+                document.getElementById("lockScreen").classList.add("hidden");
+                document.getElementById("accessScreen").classList.remove("hidden");
+            } else {
+                errorMsg.style.display = "block";
+                document.getElementById("passwordInput").value = "";
+            }
+        }
+
+        // Agar bisa tekan Enter untuk submit
+        document.getElementById("passwordInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+    </script>
+
+</body>
+</html>
